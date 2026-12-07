@@ -1,0 +1,68 @@
+# מוצ'ניק — static site (OMBee)
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# force https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Redirects from the old WordPress site
+RewriteRule ^קצת-עלינו/?$ /about.html [R=301,L,NE]
+RewriteRule ^צימרים/?$ /cabins.html [R=301,L,NE]
+RewriteRule ^מטבח/?$ /kitchen.html [R=301,L,NE]
+RewriteRule ^מתחם-מרכזי/?$ /hall.html [R=301,L,NE]
+RewriteRule ^מתקנים/?$ /yard.html [R=301,L,NE]
+RewriteRule ^בסביבה/?$ /area.html [R=301,L,NE]
+RewriteRule ^מדיניות-ומחירים/?$ /policy.html [R=301,L,NE]
+RewriteRule ^צור-קשר/?$ /contact.html [R=301,L,NE]
+RewriteRule ^הזמנות/?$ /contact.html [R=301,L,NE]
+RewriteRule ^הצהרת-נגישות/?$ /accessibility.html [R=301,L,NE]
+RewriteRule ^הצהרת-פרטיות/?$ /privacy.html [R=301,L,NE]
+RewriteRule ^activities/איזי-ריידר/?$ /area.html#rec-3556 [R=301,L,NE]
+RewriteRule ^activities/פיצה-חמה-מהטאבון-טרייה-ומפנקת-רק-באב/?$ /area.html#rec-3486 [R=301,L,NE]
+RewriteRule ^activities/המרפסת-של-בודי/?$ /area.html#rec-3439 [R=301,L,NE]
+RewriteRule ^activities/גחנונה-גחנונים-עבודת-יד-בערבה/?$ /area.html#rec-3394 [R=301,L,NE]
+RewriteRule ^activities/מכתש-קטן-חצרה/?$ /area.html#rec-3380 [R=301,L,NE]
+RewriteRule ^activities/המעדנייה-route-90/?$ /area.html#rec-3375 [R=301,L,NE]
+RewriteRule ^activities/הערבה/?$ /area.html#rec-3331 [R=301,L,NE]
+RewriteRule ^activities/פארק-אקולוגי-אמציהו/?$ /area.html#rec-3276 [R=301,L,NE]
+RewriteRule ^activities/גב-ימין/?$ /area.html#rec-3274 [R=301,L,NE]
+RewriteRule ^activities/עין-בוקק-נחל-בוקק/?$ /area.html#rec-3236 [R=301,L,NE]
+RewriteRule ^activities/שביל-החבצלות-עש-אהד-בודי-כהן/?$ /area.html#rec-3233 [R=301,L,NE]
+RewriteRule ^activities/פוסט-של-נתנאל-אלינסון/?$ /area.html#rec-3218 [R=301,L,NE]
+RewriteRule ^activities/coffee-corner/?$ /area.html#rec-3212 [R=301,L,NE]
+RewriteRule ^activities/farm-afrika-antelope/?$ /area.html#rec-3200 [R=301,L,NE]
+RewriteRule ^activities/arava-stars-space/?$ /area.html#rec-3163 [R=301,L,NE]
+RewriteRule ^activities/spring-love/?$ /area.html#rec-3155 [R=301,L,NE]
+RewriteRule ^activities/paintball-etgarbatamar/?$ /area.html#rec-3153 [R=301,L,NE]
+RewriteRule ^activities/beehive-bar/?$ /area.html#rec-2984 [R=301,L,NE]
+RewriteRule ^activities/watsu-pool/?$ /area.html#rec-2981 [R=301,L,NE]
+RewriteRule ^activities/indoor-pool-sapir/?$ /area.html#rec-2979 [R=301,L,NE]
+RewriteRule ^activities/wadi-gov/?$ /area.html#rec-2952 [R=301,L,NE]
+RewriteRule ^activities/wadi-tamar/?$ /area.html#rec-2950 [R=301,L,NE]
+RewriteRule ^activities/visitor-center-dead-sea/?$ /area.html#rec-2948 [R=301,L,NE]
+RewriteRule ^activities/hashitin-farm/?$ /area.html#rec-2936 [R=301,L,NE]
+RewriteRule ^activities/ayala-arava/?$ /area.html#rec-2927 [R=301,L,NE]
+RewriteRule ^activities/biblical-tamar/?$ /area.html#rec-2731 [R=301,L,NE]
+RewriteRule ^activities/givat-hatzeva/?$ /area.html#rec-2729 [R=301,L,NE]
+RewriteRule ^activities/resturant-all-in/?$ /area.html#rec-2561 [R=301,L,NE]
+RewriteRule ^activities/fish-farm-si-gal/?$ /area.html#rec-2553 [R=301,L,NE]
+RewriteRule ^activities/visitor-center-vidor/?$ /area.html#rec-871 [R=301,L,NE]
+RewriteRule ^activities/crocoloco-farm/?$ /area.html#rec-869 [R=301,L,NE]
+RewriteRule ^activities/peace-road-arava/?$ /area.html#rec-854 [R=301,L,NE]
+RewriteRule ^activities/?$ /area.html [R=301,L]
+RewriteRule ^(feed|comments/feed|wp-admin|wp-login\.php|wp-content/.*)$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType font/woff "access plus 1 year"
+ExpiresByType text/css "access plus 1 month"
+ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

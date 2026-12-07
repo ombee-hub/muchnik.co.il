@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muchnik.co.il/sitemap.xml
